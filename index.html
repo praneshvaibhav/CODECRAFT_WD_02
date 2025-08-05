@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Stopwatch</h1>
+    <div class="stopwatch-card">
+      <div id="time-display">00:00:00.00</div>
+      <div class="buttons">
+        <button id="startPauseBtn" class="btn start">Start</button>
+        <button id="lapBtn" class="btn lap" disabled>Lap</button>
+        <button id="resetBtn" class="btn reset" disabled>Reset</button>
+      </div>
+    </div>
+
+    <div class="laps-container">
+      <h2>Laps</h2>
+      <ul id="laps-list"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

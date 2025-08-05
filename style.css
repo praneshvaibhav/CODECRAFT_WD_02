@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(120deg, #0f0f0f, #1a1a1a, #0f0f0f);
+  background-size: 400% 400%;
+  animation: bgFlow 15s ease infinite;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.title {
+  font-size: 3rem;
+  color: #ffffffcc;
+  margin-bottom: 30px;
+  text-align: center;
+  animation: fadeDown 1s ease;
+  text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc;
+}
+
+.stopwatch-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 35px 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  width: 340px;
+  margin-bottom: 25px;
+  animation: popIn 0.8s ease;
+  transition: all 0.3s ease;
+}
+
+.stopwatch-card:hover {
+  transform: scale(1.02);
+  border-color: #ff00cc;
+}
+
+ #time-display {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #00ffc3;
+  margin-bottom: 25px;
+  text-shadow: 0 0 12px #00ffc3, 0 0 24px #00ffc3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.4s ease;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  color: #fff;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  transition: all 0.4s ease;
+  filter: blur(8px);
+}
+
+.start {
+  background: #28a745;
+}
+.start:hover::before {
+  background: #00ff88;
+}
+
+.pause {
+  background: #ffc107;
+  color: #000;
+}
+.pause:hover::before {
+  background: #fff300;
+}
+
+.reset {
+  background: #dc3545;
+}
+.reset:hover::before {
+  background: #ff0033;
+}
+
+.lap {
+  background: #007bff;
+}
+.lap:hover::before {
+  background: #00c3ff;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.laps-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 25px;
+  width: 340px;
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.laps-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: #ff7b00;
+  text-align: center;
+}
+
+#laps-list {
+  list-style: none;
+  font-size: 1rem;
+  padding-right: 5px;
+}
+
+#laps-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.laps-container::-webkit-scrollbar {
+  width: 6px;
+}
+.laps-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff7b00, #ff00cc);
+  border-radius: 10px;
+}
+
+@keyframes fadeDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes popIn {
+  from {opacity: 0; transform: scale(0.85);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@media (max-width: 400px) {
+  .stopwatch-card, .laps-container {
+    width: 100%;
+  }
+}
